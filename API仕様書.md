@@ -62,7 +62,7 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |email|string|o|-|hoge@gmail.com|メールアドレス|
-|token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|認証トークン|
+|token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
 
 **レスポンス**
 
