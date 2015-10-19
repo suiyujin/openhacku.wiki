@@ -1,0 +1,76 @@
+##ログイン周り
+###ユーザー登録
+**エンドポイント**
+
+210.140.71.3/users (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/email|string|o|-|hoge@gmail.com|メールアドレス|
+|user/password|string|o|-|hogehoge|パスワード|
+|user/password_confirmation|string|o|-|hogehoge|パスワード確認|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|ユーザーID|
+|email|string|メールアドレス|
+|authentication_token|string|認証トークン(ユーザー登録時はnullが返る)|
+
+**リクエスト例**
+```shell
+curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge"}}' "http://210.140.71.3/users"
+```
+
+###ログイン
+
+**エンドポイント**
+
+210.140.71.3/login (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/email|string|o|-|hoge@gmail.com|メールアドレス|
+|user/password|string|o|-|hogehoge|パスワード|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|ユーザーID|
+|email|string|メールアドレス|
+|authentication_token|string|認証トークン|
+
+**リクエスト例**
+```shell
+curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}'  "http://210.140.71.3/login"
+```
+
+###ログアウト
+
+**エンドポイント**
+
+210.140.71.3/logout (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|email|string|o|-|hoge@gmail.com|メールアドレス|
+|token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「logout successful.」|
+
+**リクエスト例**
+```shell
+curl -v -H "Accept: application/json" -H "Content-type: application/json" -X DELETE "http://210.140.71.3/logout?email=hoge@gmail.com&token=5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"
+```
