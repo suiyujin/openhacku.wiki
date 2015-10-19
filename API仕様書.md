@@ -26,6 +26,7 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 ```
 
 ###ログイン
+(認証トークン発行)
 
 **エンドポイント**
 
@@ -52,6 +53,7 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 ```
 
 ###ログアウト
+(認証トークン破棄)
 
 **エンドポイント**
 
