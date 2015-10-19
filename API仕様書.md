@@ -57,7 +57,7 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 
 **エンドポイント**
 
-210.140.71.3/logout (POST)
+210.140.71.3/logout (DELETE)
 
 **リクエストパラメータ**
 
