@@ -30,6 +30,8 @@ curl -v \
 "http://210.140.71.3/users"
 ```
 
+---
+
 ### ログイン
 (認証トークン発行)
 
@@ -61,6 +63,8 @@ curl -v \
 -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}' \
 "http://210.140.71.3/login"
 ```
+
+---
 
 ### ログアウト
 (認証トークン破棄)
@@ -129,6 +133,8 @@ curl -v \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku"}}' \
 "http://210.140.71.3/tickets"
 ```
+
+---
 
 ### チケット一覧を取得
 
