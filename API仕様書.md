@@ -163,6 +163,7 @@ curl -v \
 |tickets/time|float|時間|
 |tickets/price|int|金額|
 |tickets/place|string|場所|
+|tickets/user/name|string|ユーザーの名前|
 
 **リクエスト例**
 ```shell
@@ -238,6 +239,7 @@ curl -v \
 |time|float|時間|
 |price|int|金額|
 |place|string|場所|
+|tickets/user/name|string|ユーザーの名前|
 
 **リクエスト例**
 ```shell
