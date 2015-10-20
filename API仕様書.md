@@ -173,7 +173,7 @@ curl -v \
 -d '{"limit":5,"offset":10}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&offset=10
 
 ---
 
