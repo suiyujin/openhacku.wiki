@@ -216,6 +216,7 @@ curl -v \
 ---
 
 ### チケット詳細を取得
+※認証必要なし(誰でも見られる)
 
 **エンドポイント**
 
@@ -244,8 +245,8 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
 "http://210.140.71.3/tickets/1"
 ```
+ブラウザで見る場合 : http://210.140.71.3/tickets/1.json
 
 ---
