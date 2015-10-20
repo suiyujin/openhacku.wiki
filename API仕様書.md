@@ -22,7 +22,12 @@
 
 **リクエスト例**
 ```shell
-curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge"}}' "http://210.140.71.3/users"
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge"}}' \
+"http://210.140.71.3/users"
 ```
 
 ###ログイン
@@ -49,7 +54,12 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 
 **リクエスト例**
 ```shell
-curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}'  "http://210.140.71.3/login"
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}' \
+"http://210.140.71.3/login"
 ```
 
 ###ログアウト
@@ -74,5 +84,9 @@ curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POS
 
 **リクエスト例**
 ```shell
-curl -v -H "Accept: application/json" -H "Content-type: application/json" -X DELETE "http://210.140.71.3/logout?email=hoge@gmail.com&token=5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X DELETE \
+"http://210.140.71.3/logout?email=hoge@gmail.com&token=5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"
 ```
