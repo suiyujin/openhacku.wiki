@@ -104,7 +104,7 @@ curl -v \
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
 |ticket/title|string|o|-|test|タイトル|
-|ticket/body|text|o|-|hoge|説明|
+|ticket/body|string|o|-|hoge|説明|
 |ticket/time|float|o|-|2.0|時間|
 |ticket/price|int|o|-|2000|金額|
 |ticket/place|string|o|-|shinjuku|場所|
