@@ -130,7 +130,7 @@ curl -v \
 "http://210.140.71.3/tickets"
 ```
 
-### 全てのチケットを取得
+### チケット一覧を取得
 
 **エンドポイント**
 
@@ -138,14 +138,16 @@ curl -v \
 
 **リクエストパラメータ**
 
-なし
-
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|limit|int|x|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|取得する件数制限|
+|offset|int|x|0|test|取得開始位置(2の時は3つ目から取得)|
 
 **レスポンス**
 
 |フィールド|型|説明|
 |---|---|---|
-|tickets|Array|全てのチケットの配列|
+|tickets|Array|チケットの配列|
 |tickets/id|string|チケットID|
 |tickets/title|string|タイトル|
 |tickets/body|string|説明|
