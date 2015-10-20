@@ -1,5 +1,5 @@
-##ログイン周り
-###ユーザー登録
+## ユーザー周り
+### ユーザー登録
 **エンドポイント**
 
 210.140.71.3/users (POST)
@@ -30,7 +30,7 @@ curl -v \
 "http://210.140.71.3/users"
 ```
 
-###ログイン
+### ログイン
 (認証トークン発行)
 
 **エンドポイント**
@@ -62,7 +62,7 @@ curl -v \
 "http://210.140.71.3/login"
 ```
 
-###ログアウト
+### ログアウト
 (認証トークン破棄)
 
 **エンドポイント**
@@ -73,8 +73,7 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|email|string|o|-|hoge@gmail.com|メールアドレス|
-|token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
 
 **レスポンス**
 
@@ -88,5 +87,36 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X DELETE \
-"http://210.140.71.3/logout?email=hoge@gmail.com&token=5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/logout"
+```
+
+## チケット周り
+### チケット発行
+
+**エンドポイント**
+
+210.140.71.3/ticket (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|text|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|title|string|o|-|hoge@gmail.com|メールアドレス|
+|body|text|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「logout successful.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku"}}' "http://localhost:3000/tickets"
 ```
