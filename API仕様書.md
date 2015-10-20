@@ -177,8 +177,6 @@ curl -v \
 
 ---
 
-
-
 ### 「自分の発行した」チケット一覧を取得
 
 **エンドポイント**
@@ -213,6 +211,41 @@ curl -v \
 -X GET \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"limit":5,"offset":10}' \
 "http://210.140.71.3/tickets/my_list"
+```
+
+---
+
+### チケット詳細を取得
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】 (GET)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|チケットID|
+|title|string|タイトル|
+|body|string|説明|
+|time|float|時間|
+|price|int|金額|
+|place|string|場所|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/tickets/1"
 ```
 
 ---
