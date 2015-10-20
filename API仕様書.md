@@ -129,3 +129,36 @@ curl -v \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku"}}' \
 "http://210.140.71.3/tickets"
 ```
+
+### チケット一覧
+
+**エンドポイント**
+
+210.140.71.3/tickets (GET)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|tickets|Array|全てのチケットの配列|
+|tickets/id|string|チケットID|
+|tickets/title|string|タイトル|
+|tickets/body|string|説明|
+|tickets/time|float|時間|
+|tickets/price|int|金額|
+|tickets/place|string|場所|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+"http://210.140.71.3/tickets"
+```
