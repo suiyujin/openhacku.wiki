@@ -102,15 +102,23 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|user/token|text|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
-|title|string|o|-|hoge@gmail.com|メールアドレス|
-|body|text|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|ticket/title|string|o|-|test|タイトル|
+|ticket/body|text|o|-|hoge|説明|
+|ticket/time|float|o|-|2.0|時間|
+|ticket/price|int|o|-|2000|金額|
+|ticket/place|string|o|-|shinjuku|場所|
 
 **レスポンス**
 
 |フィールド|型|説明|
 |---|---|---|
-|message|string|成功した場合は「logout successful.」|
+|id|string|チケットID|
+|title|string|タイトル|
+|body|text|説明|
+|time|float|時間|
+|price|int|金額|
+|place|string|場所|
 
 **リクエスト例**
 ```shell
