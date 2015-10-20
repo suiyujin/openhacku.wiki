@@ -148,7 +148,7 @@ curl -v \
 |フィールド|型|説明|
 |---|---|---|
 |tickets|Array|チケットの配列|
-|tickets/id|string|チケットID|
+|tickets/id|int|チケットID|
 |tickets/title|string|タイトル|
 |tickets/body|string|説明|
 |tickets/time|float|時間|
