@@ -161,5 +161,6 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
+-d '{"limit":5,"offset":10}' \
 "http://210.140.71.3/tickets"
 ```
