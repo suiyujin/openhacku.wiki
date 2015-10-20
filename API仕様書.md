@@ -115,7 +115,7 @@ curl -v \
 |---|---|---|
 |id|string|チケットID|
 |title|string|タイトル|
-|body|text|説明|
+|body|string|説明|
 |time|float|時間|
 |price|int|金額|
 |place|string|場所|
