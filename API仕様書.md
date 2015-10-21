@@ -286,15 +286,21 @@ curl -v \
 
 |フィールド|型|説明|
 |---|---|---|
-|message|string|成功した場合は「Ticket was successfully destroyed.」|
+|id|int|チケットID|
+|title|string|タイトル|
+|body|string|説明|
+|time|float|時間|
+|price|int|金額|
+|place|string|場所|
+|user/name|string|ユーザーの名前|
 
 **リクエスト例**
 ```shell
 curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
--X DELETE \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+-X PATCH \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
 "http://210.140.71.3/tickets/1"
 ```
 
@@ -316,21 +322,15 @@ curl -v \
 
 |フィールド|型|説明|
 |---|---|---|
-|id|int|チケットID|
-|title|string|タイトル|
-|body|string|説明|
-|time|float|時間|
-|price|int|金額|
-|place|string|場所|
-|user/name|string|ユーザーの名前|
+|message|string|成功した場合は「Ticket was successfully destroyed.」|
 
 **リクエスト例**
 ```shell
 curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
--X PATCH \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
+-X DELETE \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
 "http://210.140.71.3/tickets/1"
 ```
 
