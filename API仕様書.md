@@ -149,8 +149,14 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
+|sort|string|x|create|price|ソート条件(create, time, price)|
+|order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
+
+* ソート条件について
+  * デフォルトは新着順(createの降順)
+  * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
 
 **レスポンス**
 
@@ -171,10 +177,10 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"limit":5,"offset":10}' \
+-d '{"sort":"price","order":"a","limit":5,"offset":10}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&offset=10
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
 
 ---
 
@@ -189,8 +195,14 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|sort|string|x|create|price|ソート条件(create, time, price)|
+|order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
+
+* ソート条件について
+  * デフォルトは新着順(createの降順)
+  * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
 
 **レスポンス**
 
