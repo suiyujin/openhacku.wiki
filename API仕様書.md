@@ -222,7 +222,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"limit":5,"offset":10}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"sort":"price","order":"a","limit":5,"offset":10}' \
 "http://210.140.71.3/tickets/my_list"
 ```
 
