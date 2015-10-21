@@ -263,6 +263,43 @@ curl -v \
 
 ---
 
+### チケット更新
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】 (PATCH)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|ticket/title|string|△|-|test|タイトル|
+|ticket/body|string|△|-|hoge|説明|
+|ticket/time|float|△|-|2.0|時間|
+|ticket/price|int|△|-|2000|金額|
+|ticket/place|string|△|-|shinjuku|場所|
+
+* チケット情報は更新するパラメータが必要
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「Ticket was successfully destroyed.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X DELETE \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/tickets/1"
+```
+
+---
+
 ### チケット削除
 
 **エンドポイント**
@@ -279,15 +316,21 @@ curl -v \
 
 |フィールド|型|説明|
 |---|---|---|
-|message|string|成功した場合は「Ticket was successfully destroyed.」|
+|id|int|チケットID|
+|title|string|タイトル|
+|body|string|説明|
+|time|float|時間|
+|price|int|金額|
+|place|string|場所|
+|user/name|string|ユーザーの名前|
 
 **リクエスト例**
 ```shell
 curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
--X DELETE \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+-X PATCH \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
 "http://210.140.71.3/tickets/1"
 ```
 
