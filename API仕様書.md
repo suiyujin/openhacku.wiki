@@ -274,11 +274,11 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
-|ticket/title|string|△|-|updatetest|タイトル|
-|ticket/body|string|△|-|updatehoge|説明|
-|ticket/time|float|△|-|2.5|時間|
-|ticket/price|int|△|-|2500|金額|
-|ticket/place|string|△|-|shibuya|場所|
+|ticket/title|string|△|-|updatetest|タイトル(更新後)|
+|ticket/body|string|△|-|updatehoge|説明(更新後)|
+|ticket/time|float|△|-|2.5|時間(更新後)|
+|ticket/price|int|△|-|2500|金額(更新後)|
+|ticket/place|string|△|-|shibuya|場所(更新後)|
 
 * チケット情報は更新するパラメータが必要
 
