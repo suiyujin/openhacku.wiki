@@ -56,6 +56,7 @@ curl -v \
 |id|int|ユーザーID|
 |email|string|メールアドレス|
 |authentication_token|string|認証トークン|
+|name|string|名前|
 
 **リクエスト例**
 ```shell
