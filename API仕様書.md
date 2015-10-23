@@ -21,6 +21,8 @@
 |id|int|ユーザーID|
 |email|string|メールアドレス|
 |authentication_token|string|認証トークン(ユーザー登録時はnullが返る)|
+|name|string|名前|
+|introduction|string|自己紹介|
 
 **リクエスト例**
 ```shell
