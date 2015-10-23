@@ -57,6 +57,8 @@ curl -v \
 |email|string|メールアドレス|
 |authentication_token|string|認証トークン|
 |name|string|名前|
+|teached_num|int|教えた数|
+|learned_num|int|学んだ数|
 
 **リクエスト例**
 ```shell
