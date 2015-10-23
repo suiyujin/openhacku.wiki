@@ -12,7 +12,7 @@
 |user/password|string|o|-|hogehoge|パスワード|
 |user/password_confirmation|string|o|-|hogehoge|パスワード確認|
 |user/name|string|o|-|hoge|名前|
-|user/introduction|string|x|-|Hello! I'm hoge.|自己紹介|
+|user/introduction|string|x|-|Hello! hogehogehoge.|自己紹介|
 
 **レスポンス**
 
