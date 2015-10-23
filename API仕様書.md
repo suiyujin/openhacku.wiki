@@ -275,6 +275,7 @@ curl -v \
 ---
 
 ### <a name="teached_tickets"> 「教えた」チケット一覧を取得
+※認証必要なし(誰でも見られる)
 
 **エンドポイント**
 
@@ -319,11 +320,14 @@ curl -v \
 "http://210.140.71.3/tickets/teached"
 ```
 
+ブラウザで見る場合 : http://210.140.71.3/tickets/teached.json?user_id=1&sort=price&order=a&limit=5&offset=10
+
 [目次へ](#mokuji)
 
 ---
 
 ### <a name="learned_tickets"> 「学んだ」チケット一覧を取得
+※認証必要なし(誰でも見られる)
 
 **エンドポイント**
 
@@ -367,6 +371,8 @@ curl -v \
 -d '{"user_id":1,"sort":"price","order":"a","limit":5,"offset":10}' \
 "http://210.140.71.3/tickets/learned"
 ```
+
+ブラウザで見る場合 : http://210.140.71.3/tickets/learned.json?user_id=1&sort=price&order=a&limit=5&offset=10
 
 [目次へ](#mokuji)
 
