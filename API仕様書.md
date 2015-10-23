@@ -320,11 +320,11 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"user_id":1,"sort":"price","order":"a","limit":5,"offset":10}' \
+-d '{"user_id":1,"sort":"price","order":"a","limit":5}' \
 "http://210.140.71.3/tickets/teached"
 ```
 
-ブラウザで見る場合 : http://210.140.71.3/tickets/teached.json?user_id=1&sort=price&order=a&limit=5&offset=10
+ブラウザで見る場合 : http://210.140.71.3/tickets/teached.json?user_id=1&sort=price&order=a&limit=5
 
 [目次へ](#mokuji)
 
@@ -372,11 +372,11 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"user_id":1,"sort":"price","order":"a","limit":5,"offset":10}' \
+-d '{"user_id":1,"sort":"price","order":"a","limit":5}' \
 "http://210.140.71.3/tickets/learned"
 ```
 
-ブラウザで見る場合 : http://210.140.71.3/tickets/learned.json?user_id=1&sort=price&order=a&limit=5&offset=10
+ブラウザで見る場合 : http://210.140.71.3/tickets/learned.json?user_id=1&sort=price&order=a&limit=5
 
 [目次へ](#mokuji)
 
