@@ -494,7 +494,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/tickets/1/buy"
+"http://210.140.71.3/tickets/6/buy"
 ```
 
 [目次へ](#mokuji)
