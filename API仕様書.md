@@ -7,8 +7,11 @@
   * [チケット発行](#create_ticket)
   * [(全ての)チケット一覧を取得](#all_tickets)
   * [(自分の発行した)チケット一覧を取得](#my_tickets)
+  * [(教えた)チケット一覧を取得](#teached_tickets)
+  * [(学んだ)チケット一覧を取得](#learned_tickets)
   * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
+  * [チケット購入](#buy_ticket)
   * [チケット削除](#delete_ticket)
 
 ## <a name="user"> ユーザー関連
@@ -271,6 +274,104 @@ curl -v \
 
 ---
 
+### <a name="teached_tickets"> 「教えた」チケット一覧を取得
+
+**エンドポイント**
+
+210.140.71.3/tickets/teached (GET)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user_id|int|o|-|1|ユーザーID|
+|sort|string|x|create|price|ソート条件(create, time, price, review_min, level)|
+|order|string|x|d|a|ソート順(a:昇順, b:降順)|
+|limit|int|x|10|5|取得する件数制限|
+|offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
+
+* ソート条件について
+  * デフォルトは新着順(createの降順)
+  * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|tickets|Array|チケットの配列|
+|tickets/id|int|チケットID|
+|tickets/title|string|タイトル|
+|tickets/body|string|説明|
+|tickets/time|float|時間|
+|tickets/price|int|金額|
+|tickets/place|string|場所|
+|tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
+|tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
+|tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"user_id":1,"sort":"price","order":"a","limit":5,"offset":10}' \
+"http://210.140.71.3/tickets/teached"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="learned_tickets"> 「学んだ」チケット一覧を取得
+
+**エンドポイント**
+
+210.140.71.3/tickets/learned (GET)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user_id|int|o|-|1|ユーザーID|
+|sort|string|x|create|price|ソート条件(create, time, price, review_min, level)|
+|order|string|x|d|a|ソート順(a:昇順, b:降順)|
+|limit|int|x|10|5|取得する件数制限|
+|offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
+
+* ソート条件について
+  * デフォルトは新着順(createの降順)
+  * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|tickets|Array|チケットの配列|
+|tickets/id|int|チケットID|
+|tickets/title|string|タイトル|
+|tickets/body|string|説明|
+|tickets/time|float|時間|
+|tickets/price|int|金額|
+|tickets/place|string|場所|
+|tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
+|tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
+|tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"user_id":1,"sort":"price","order":"a","limit":5,"offset":10}' \
+"http://210.140.71.3/tickets/learned"
+```
+
+[目次へ](#mokuji)
+
+---
+
 ### <a name="details_ticket"> チケット詳細を取得
 ※認証必要なし(誰でも見られる)
 
@@ -356,6 +457,38 @@ curl -v \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
 "http://210.140.71.3/tickets/1"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="buy_ticket"> チケット購入
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】/buy (PATCH)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「Ticket was successfully bought.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X PATCH \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/tickets/1/buy"
 ```
 
 [目次へ](#mokuji)
