@@ -155,7 +155,7 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|sort|string|x|create|price|ソート条件(create, time, price)|
+|sort|string|x|create|price|ソート条件(create, time, price, review_min, level)|
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
@@ -204,7 +204,7 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
-|sort|string|x|create|price|ソート条件(create, time, price)|
+|sort|string|x|create|price|ソート条件(create, time, price, review_min, level)|
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
