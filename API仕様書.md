@@ -7,7 +7,7 @@
   * [チケット発行](#create_ticket)
   * [(全ての)チケット一覧を取得](#all_tickets)
   * [(自分の発行した)チケット一覧を取得](#my_tickets)
-  * [チケット詳細](#details_ticket)
+  * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
   * [チケット削除](#delete_ticket)
 
