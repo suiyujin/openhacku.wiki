@@ -191,10 +191,15 @@ curl -v \
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
+|user_id|int|x|-|1|ユーザーID|
 
 * ソート条件について
   * デフォルトは新着順(createの降順)
   * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
+* user_idについて
+  * リクエストに含めると、指定したユーザーのチケットのみに絞られる
+  * 指定したユーザーの(まだ購入されていない)チケット一覧となる
+  * 含めない場合は、全てのユーザーのチケット一覧となる
 
 **レスポンス**
 
@@ -210,9 +215,11 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/user/id|int|ユーザーID|
 |tickets/user/name|string|ユーザーの名前|
+|tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
-**リクエスト例**
+**リクエスト例(全てのユーザーのチケット一覧)**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -222,6 +229,17 @@ curl -v \
 "http://210.140.71.3/tickets"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
+
+**リクエスト例(指定したユーザーのチケット一覧)**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1}' \
+"http://210.140.71.3/tickets"
+```
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1
 
 [目次へ](#mokuji)
 
@@ -263,6 +281,9 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/user/id|int|ユーザーID|
+|tickets/user/name|string|ユーザーの名前|
+|tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
@@ -313,6 +334,9 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/user/id|int|ユーザーID|
+|tickets/user/name|string|ユーザーの名前|
+|tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
@@ -365,6 +389,9 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/user/id|int|ユーザーID|
+|tickets/user/name|string|ユーザーの名前|
+|tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
@@ -406,7 +433,9 @@ curl -v \
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |level|int|難易度(0:初級, 1:中級, 2:上級)|
+|user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
+|user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
@@ -457,7 +486,9 @@ curl -v \
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |level|int|難易度(0:初級, 1:中級, 2:上級)|
+|user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
+|user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
