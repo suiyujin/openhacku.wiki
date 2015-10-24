@@ -216,6 +216,8 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/created_at|string|作成日時|
+|tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
@@ -295,6 +297,8 @@ curl -v \
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/created_at|string|作成日時|
+|tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
@@ -337,6 +341,8 @@ curl -v \
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |level|int|難易度(0:初級, 1:中級, 2:上級)|
+|created_at|string|作成日時|
+|updated_at|string|更新日時|
 |user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
@@ -390,6 +396,8 @@ curl -v \
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
 |level|int|難易度(0:初級, 1:中級, 2:上級)|
+|created_at|string|作成日時|
+|updated_at|string|更新日時|
 |user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
