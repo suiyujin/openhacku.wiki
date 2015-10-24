@@ -194,9 +194,8 @@ curl -v \
   * デフォルトは新着順（createの降順）
   * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
 * user_idについて
-  * リクエストに含めると、指定したユーザーのチケットのみに絞られる
-  * 指定したユーザーのチケット一覧となる
-  * 含めない場合は、全てのユーザーのチケット一覧となる
+  * リクエストに含めると、指定したユーザーが発行したチケットのみに絞られる
+  * 含めない場合は、全てのユーザーの発行したチケット一覧となる
   * filterパラメータがteachedまたはlearnedの時は必須パラメータとなる
 * フィルタリングについて
   * デフォルトはall（「全ての」チケット一覧）
@@ -221,7 +220,7 @@ curl -v \
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
-**リクエスト例（全てのユーザーの「全ての」チケット一覧）**
+**リクエスト例（全てのユーザーが発行した「全ての」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -232,7 +231,7 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
 
-**リクエスト例（指定したユーザーの「まだ購入されていない」チケット一覧）**
+**リクエスト例（指定したユーザーが発行した「まだ購入されていない」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -243,7 +242,7 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
 
-**リクエスト例（指定したユーザーの「学んだ」チケット一覧）**
+**リクエスト例（指定したユーザーが「学んだ」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
