@@ -6,7 +6,7 @@
 * [チケット関連](#ticket)
   * [チケット発行](#create_ticket)
   * [チケット一覧を取得](#get_tickets)
-  * [(自分の発行した)チケット一覧を取得](#my_tickets)
+  * [(自分の発行した)チケット一覧を取得（!duplicated!）](#my_tickets)
   * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
   * [チケット購入](#buy_ticket)
@@ -260,7 +260,7 @@ curl -v \
 
 ### <a name="my_tickets"> 「自分の発行した」チケット一覧を取得（!duplicated!）
 
-**チケット一覧を取得APIで自分のuser_idを指定すれば良いので必要なさそう**
+> チケット一覧を取得APIで自分のuser_idを指定すれば良いので必要なさそう
 
 ※購入済みのチケットは含んでいません
 
