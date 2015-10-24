@@ -221,7 +221,7 @@ curl -v \
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
-**リクエスト例(全てのユーザーの「全ての」チケット一覧)**
+**リクエスト例（全てのユーザーの「全ての」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -232,7 +232,7 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
 
-**リクエスト例(指定したユーザーの「まだ購入されていない」チケット一覧)**
+**リクエスト例（指定したユーザーの「まだ購入されていない」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -243,7 +243,7 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
 
-**リクエスト例(指定したユーザーの「学んだ」チケット一覧)**
+**リクエスト例（指定したユーザーの「学んだ」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
