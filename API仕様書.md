@@ -5,10 +5,8 @@
   * [ログアウト](#logout)
 * [チケット関連](#ticket)
   * [チケット発行](#create_ticket)
-  * [(全ての)チケット一覧を取得](#all_tickets)
+  * [(全ての)チケット一覧を取得](#get_tickets)
   * [(自分の発行した)チケット一覧を取得](#my_tickets)
-  * [(教えた)チケット一覧を取得](#teached_tickets)
-  * [(学んだ)チケット一覧を取得](#learned_tickets)
   * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
   * [チケット購入](#buy_ticket)
@@ -174,10 +172,8 @@ curl -v \
 
 ---
 
-### <a name="all_tickets"> 「全ての」チケット一覧を取得
+### <a name="get_tickets"> チケット一覧を取得
 ※認証必要なし(誰でも見られる)
-
-※購入済みのチケットは含んでいません
 
 **エンドポイント**
 
@@ -191,15 +187,21 @@ curl -v \
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数制限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
-|user_id|int|x|-|1|ユーザーID|
+|user_id|int|△|-|1|ユーザーID()|
+|filter|string|x|all|learned|フィルタリング(all, no_bought, teached, learned)|
 
 * ソート条件について
   * デフォルトは新着順(createの降順)
   * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
 * user_idについて
   * リクエストに含めると、指定したユーザーのチケットのみに絞られる
-  * 指定したユーザーの(まだ購入されていない)チケット一覧となる
-  * 含めない場合は、全てのユーザーの(まだ購入されていない)チケット一覧となる
+  * 指定したユーザーのチケット一覧となる
+  * 含めない場合は、全てのユーザーのチケット一覧となる
+  * filterパラメータがteachedまたはlearnedの時は必須パラメータとなる
+* フィルタリングについて
+  * デフォルトは「全ての」チケット一覧(all)
+  * no_boughtは「まだ購入されていない」チケット一覧
+  * teached(「教えた」チケット一覧)とlearned(「学んだ」チケット一覧)はuser_idが必要
 
 **レスポンス**
 
@@ -219,7 +221,7 @@ curl -v \
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
-**リクエスト例(全てのユーザーのチケット一覧)**
+**リクエスト例(全てのユーザーの「全ての」チケット一覧)**
 ```shell
 curl -v \
 -H "Accept: application/json" \
@@ -230,16 +232,27 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
 
-**リクエスト例(指定したユーザーのチケット一覧)**
+**リクエスト例(指定したユーザーの「まだ購入されていない」チケット一覧)**
 ```shell
 curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1}' \
+-d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1,"filter":"no_bought"}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1&filter=no_bought
+
+**リクエスト例(指定したユーザーの「学んだ」チケット一覧)**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1,"filter":"learned"}' \
+"http://210.140.71.3/tickets"
+```
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1&filter=learned
 
 [目次へ](#mokuji)
 
