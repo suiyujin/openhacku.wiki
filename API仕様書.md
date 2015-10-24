@@ -238,10 +238,10 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1,"filter":"no_bought"}' \
+-d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"no_bought"}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1&filter=no_bought
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
 
 **リクエスト例(指定したユーザーの「学んだ」チケット一覧)**
 ```shell
@@ -249,10 +249,10 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"sort":"price","order":"a","limit":5,"offset":10,"user_id":1,"filter":"learned"}' \
+-d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"learned"}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10&user_id=1&filter=learned
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=learned
 
 [目次へ](#mokuji)
 
