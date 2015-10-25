@@ -609,7 +609,12 @@ curl -v \
 
 **リクエストパラメータ**
 
-なし
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|category_id|int|x|-|1|カテゴリーID|
+
+* カテゴリーIDについて
+  * 含まれていれば、指定したカテゴリーのキーワードのみに絞られる
 
 **レスポンス**
 
@@ -627,10 +632,11 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
+-d '{"category_id":1}' \
 "http://210.140.71.3/categories"
 ```
 
-ブラウザで見る場合 : http://210.140.71.3/keywords.json
+ブラウザで見る場合 : http://210.140.71.3/keywords.json?category_id=1
 
 [目次へ](#mokuji)
 
