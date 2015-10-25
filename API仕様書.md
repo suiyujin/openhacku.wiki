@@ -183,24 +183,27 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|sort|string|x|create|price|ソート条件(create, time, price, review_min, level)|
+|sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _review_min_, _level_)|
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
 |user_id|int|△|-|1|ユーザーID|
-|filter|string|x|all|learned|フィルタリング(all, no_bought, teached, learned)|
+|filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_)|
 
 * ソート条件について
-  * デフォルトは新着順（createの降順）
-  * create以外を指定した場合、指定条件が同じ値のものは新着順にソート
+  * デフォルトは新着順（_create_の降順）
+  * _create_以外を指定した場合、指定条件が同じ値のものは新着順にソート
 * user_idについて
   * リクエストに含めると、指定したユーザーのチケットのみに絞られる
   * 含めない場合は、全てのユーザーの発行したチケット一覧となる
-  * filterパラメータがteachedまたはlearnedの時は必須パラメータとなる
-* フィルタリングについて
-  * デフォルトはall（「全ての」チケット一覧）
-  * no_boughtは「まだ購入されていない」チケット一覧
-  * teached（「教えた」チケット一覧）とlearned（「学んだ」チケット一覧）は**user_idが必要**
+  * filterパラメータが_teached_または_learned_の時は必須パラメータなる
+ フィルタリングについて
+  * デフォルトは_all_（「全ての」チケット一覧）
+  * _no_bought_は「まだ購入されていない」チケット一覧
+  * 下記のフィルタリングには**user_idが必要**
+    * _teached_（「教えた」チケット一覧）
+    * _learned_（「学んだ」チケット一覧）
+    * _stock_（「保存」チケット一覧）
 
 **レスポンス**
 
