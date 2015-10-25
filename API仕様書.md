@@ -206,6 +206,7 @@ curl -v \
     * _teached_（「教えた」チケット一覧）
     * _learned_（「学んだ」チケット一覧）
     * _stock_（「保存」チケット一覧）
+      * 「保存」しているチケットが購入された場合は、一覧から消える（購入済みとかを表示するほうが良い？）
 
 **レスポンス**
 
@@ -250,6 +251,17 @@ curl -v \
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
 
 **リクエスト例（指定したユーザーが「学んだ」チケット一覧）**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"learned"}' \
+"http://210.140.71.3/tickets"
+```
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=learned
+
+**リクエスト例（指定したユーザーが「保存」しているチケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
