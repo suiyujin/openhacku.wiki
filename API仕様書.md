@@ -595,6 +595,8 @@ curl -v \
 "http://210.140.71.3/categories"
 ```
 
+ブラウザで見る場合 : http://210.140.71.3/categories.json
+
 [目次へ](#mokuji)
 
 ---
@@ -627,6 +629,8 @@ curl -v \
 -X GET \
 "http://210.140.71.3/categories"
 ```
+
+ブラウザで見る場合 : http://210.140.71.3/keywords.json
 
 [目次へ](#mokuji)
 
