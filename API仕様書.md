@@ -267,10 +267,10 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"learned"}' \
+-d '{"limit":5,"user_id":1,"filter":"stock"}' \
 "http://210.140.71.3/tickets"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=learned
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&user_id=1&filter=stock
 
 [目次へ](#mokuji)
 
