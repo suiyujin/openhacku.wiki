@@ -633,7 +633,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"category_id":1}' \
-"http://210.140.71.3/categories"
+"http://210.140.71.3/keywords"
 ```
 
 ブラウザで見る場合 : http://210.140.71.3/keywords.json?category_id=1
