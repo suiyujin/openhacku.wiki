@@ -188,7 +188,7 @@ curl -v \
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
-|user_id|int|△|-|1|ユーザーID|
+|user_id|int|△(filterの値による)|-|1|ユーザーID|
 |filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_)|
 
 * ソート条件について
