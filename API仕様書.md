@@ -10,6 +10,7 @@
   * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
   * [チケット購入](#buy_ticket)
+  * [チケット保存](#stock_ticket)
   * [チケット削除](#delete_ticket)
 
 ## <a name="user"> ユーザー関連
@@ -192,6 +193,7 @@ curl -v \
 
 * ソート条件について
   * デフォルトは新着順（_create_の降順）
+  * filterが_stock_の時のデフォルトはストック降順（最近ストックされたチケットから並ぶ）
   * _create_以外を指定した場合、指定条件が同じ値のものは新着順にソート
 * user_idについて
   * リクエストに含めると、指定したユーザーのチケットのみに絞られる
@@ -445,6 +447,38 @@ curl -v \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
 "http://210.140.71.3/tickets/6/buy"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="stock_ticket"> チケット保存
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】/stock (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「Ticket was successfully stocked.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/tickets/6/stock"
 ```
 
 [目次へ](#mokuji)
