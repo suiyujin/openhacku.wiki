@@ -147,7 +147,7 @@ curl -v \
 |ticket/place|string|o|-|shinjuku|場所|
 |ticket/sex|int|o|-|0|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |ticket/review_min|float|o|-|2.5|評価の最低値(範囲:0.0〜5.0)|
-|ticket/level|int|o|-|1|難易度(0:初級, 1:中級, 2:上級)|
+|ticket/levels|Array|o|-|[0, 1]|難易度の配列(0:初級, 1:中級, 2:上級)|
 
 **レスポンス**
 
@@ -161,7 +161,7 @@ curl -v \
 |place|string|場所|
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
-|level|int|難易度(0:初級, 1:中級, 2:上級)|
+|levels|Array|難易度の配列(0:初級, 1:中級, 2:上級)|
 
 **リクエスト例**
 ```shell
@@ -169,7 +169,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku","sex":0,"review_min":2.5,"level":1}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku","sex":0,"review_min":2.5,"levels":[0,1]}}' \
 "http://210.140.71.3/tickets"
 ```
 
@@ -188,7 +188,7 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _review_min_, _level_)|
+|sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _review_min_)|
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
@@ -227,7 +227,7 @@ curl -v \
 |tickets/place|string|場所|
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
-|tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/levels|Array|難易度の配列(0:初級, 1:中級, 2:上級)|
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
@@ -319,7 +319,7 @@ curl -v \
 |tickets/place|string|場所|
 |tickets/sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |tickets/review_min|float|評価の最低値(範囲:0.0〜5.0)|
-|tickets/level|int|難易度(0:初級, 1:中級, 2:上級)|
+|tickets/levels|Array|難易度の配列(0:初級, 1:中級, 2:上級)|
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
@@ -363,7 +363,7 @@ curl -v \
 |place|string|場所|
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
-|level|int|難易度(0:初級, 1:中級, 2:上級)|
+|levels|Array|難易度の配列(0:初級, 1:中級, 2:上級)|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -402,7 +402,7 @@ curl -v \
 |ticket/place|string|△|-|shibuya|場所(更新後)|
 |ticket/sex|int|△|-|0|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |ticket/review_min|float|△|-|2.5|評価の最低値(範囲:0.0〜5.0)|
-|ticket/level|int|△|-|1|難易度(0:初級, 1:中級, 2:上級)|
+|ticket/levels|Array|△|-|[1,2]|難易度の配列(0:初級, 1:中級, 2:上級)|
 
 * チケット情報は更新するパラメータが1つ以上必要
 
@@ -418,7 +418,7 @@ curl -v \
 |place|string|場所|
 |sex|int|希望する性別(0:どちらでも良い, 1:男, 2:女)|
 |review_min|float|評価の最低値(範囲:0.0〜5.0)|
-|level|int|難易度(0:初級, 1:中級, 2:上級)|
+|levels|Array|難易度の配列(0:初級, 1:中級, 2:上級)|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
