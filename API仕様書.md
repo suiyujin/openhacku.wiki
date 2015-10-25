@@ -192,7 +192,7 @@ curl -v \
 |user_id|int|△(filterの値による)|-|1|ユーザーID|
 |filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_)|
 
-* ソート条件について
+* ソート条件(sort)について
   * デフォルトは新着順（_create_の降順）
   * ただし、filterが_stock_の時のデフォルトはストック降順（最近ストックされたチケットから並ぶ）
   * _create_以外を指定した場合、指定条件が同じ値のものは新着順にソート
@@ -202,7 +202,7 @@ curl -v \
     * （ログインしていれば、自分のチケットは購入しないので除いた方が良い？）
   * filterが_teached_,_learned_,_stock_の時は、必須パラメータとなる
     * 例(_teached_)：user_idのユーザーが「教えた」チケット一覧
-* フィルタリングについて
+* フィルタリング(filter)について
   * デフォルトは_all_（「全ての」チケット一覧）
   * _no_bought_は「まだ購入されていない」チケット一覧
   * 下記のフィルタリングには**user_idが必要**
