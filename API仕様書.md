@@ -13,6 +13,9 @@
   * [チケット保存](#stock_ticket)
   * [チケット保存解除](#unstock_ticket)
   * [チケット削除](#delete_ticket)
+* [キーワード関連](#keyword)
+  * [カテゴリー一覧を取得](#get_categories)
+  * [キーワード一覧を取得](#get_keywords)
 
 ## <a name="user"> ユーザー関連
 ### <a name="register_user"> ユーザー登録
@@ -558,6 +561,71 @@ curl -v \
 -X DELETE \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
 "http://210.140.71.3/tickets/1"
+```
+
+[目次へ](#mokuji)
+
+---
+
+## <a name="keyword"> キーワード関連
+### <a name="get_categories"> カテゴリー一覧を取得
+
+**エンドポイント**
+
+210.140.71.3/categories (GET)
+
+**リクエストパラメータ**
+
+なし
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|categories|Array|カテゴリーの配列|
+|categories/id|int|カテゴリーID|
+|categories/name|string|カテゴリー名|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+"http://210.140.71.3/categories"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="get_keywords"> キーワード一覧を取得
+
+**エンドポイント**
+
+210.140.71.3/keywords (GET)
+
+**リクエストパラメータ**
+
+なし
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|keywords|Array|キーワードの配列|
+|keywords/id|int|キーワードID|
+|keywords/name|string|キーワード名|
+|keywords/category/id|int|カテゴリーID|
+|keywords/category/name|string|カテゴリー名|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+"http://210.140.71.3/categories"
 ```
 
 [目次へ](#mokuji)
