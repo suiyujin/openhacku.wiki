@@ -575,7 +575,7 @@ curl -v \
 |---|---|---|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
-|tags/name|string|キーワード名|
+|tags/name|string|タグ名|
 |tags/category/id|int|カテゴリーID|
 |tags/category/name|string|カテゴリー名|
 
