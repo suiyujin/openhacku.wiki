@@ -12,9 +12,9 @@
   * [チケット保存](#stock_ticket)
   * [チケット保存解除](#unstock_ticket)
   * [チケット削除](#delete_ticket)
-* [キーワード関連](#keyword)
+* [タグ関連](#tag)
   * [カテゴリー一覧を取得](#get_categories)
-  * [キーワード一覧を取得](#get_keywords)
+  * [タグ一覧を取得](#get_tags)
 
 ## <a name="user"> ユーザー関連
 ### <a name="register_user"> ユーザー登録
@@ -519,7 +519,7 @@ curl -v \
 
 ---
 
-## <a name="keyword"> キーワード関連
+## <a name="tag"> タグ関連
 ### <a name="get_categories"> カテゴリー一覧を取得
 
 **エンドポイント**
@@ -553,11 +553,11 @@ curl -v \
 
 ---
 
-### <a name="get_keywords"> キーワード一覧を取得
+### <a name="get_tags"> タグ一覧を取得
 
 **エンドポイント**
 
-210.140.71.3/keywords (GET)
+210.140.71.3/tags (GET)
 
 **リクエストパラメータ**
 
@@ -566,18 +566,18 @@ curl -v \
 |category_id|int|x|-|1|カテゴリーID|
 
 * カテゴリーIDについて
-  * 含まれていると、指定したカテゴリーのキーワードのみに絞られる
-  * 含まれていない場合は、全てのキーワードの一覧となる
+  * 含まれていると、指定したカテゴリーのタグのみに絞られる
+  * 含まれていない場合は、全てのタグの一覧となる
 
 **レスポンス**
 
 |フィールド|型|説明|
 |---|---|---|
-|keywords|Array|キーワードの配列|
-|keywords/id|int|キーワードID|
-|keywords/name|string|キーワード名|
-|keywords/category/id|int|カテゴリーID|
-|keywords/category/name|string|カテゴリー名|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|キーワード名|
+|tags/category/id|int|カテゴリーID|
+|tags/category/name|string|カテゴリー名|
 
 **リクエスト例**
 ```shell
@@ -586,10 +586,10 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"category_id":1}' \
-"http://210.140.71.3/keywords"
+"http://210.140.71.3/tags"
 ```
 
-ブラウザで見る場合 : http://210.140.71.3/keywords.json?category_id=1
+ブラウザで見る場合 : http://210.140.71.3/tags.json?category_id=1
 
 [目次へ](#mokuji)
 
