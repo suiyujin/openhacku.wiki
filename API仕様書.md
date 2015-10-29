@@ -157,6 +157,12 @@ curl -v \
 |price|int|金額|
 |place|string|場所|
 |beginner|boolean|初心者かどうか|
+|created_at|string|作成日時|
+|updated_at|string|更新日時|
+|user/id|int|ユーザーID|
+|user/name|string|ユーザーの名前|
+|user/profile_img_url|string|ユーザーのプロフィール画像URL|
+|user/header_img_url|string|ユーザーのヘッダー画像URL|
 
 **リクエスト例**
 ```shell
@@ -226,6 +232,7 @@ curl -v \
 |tickets/user/id|int|ユーザーID|
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
+|tickets/user/header_img_url|string|ユーザーのヘッダー画像URL|
 
 **リクエスト例（全てのユーザーが発行した「全ての」チケット一覧）**
 ```shell
@@ -302,6 +309,7 @@ curl -v \
 |user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
+|user/header_img_url|string|ユーザーのヘッダー画像URL|
 
 **リクエスト例**
 ```shell
@@ -353,6 +361,7 @@ curl -v \
 |user/id|int|ユーザーID|
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
+|user/header_img_url|string|ユーザーのヘッダー画像URL|
 
 **リクエスト例**
 ```shell
