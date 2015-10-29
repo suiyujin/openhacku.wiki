@@ -145,6 +145,7 @@ curl -v \
 |ticket/price|int|o|-|2000|金額|
 |ticket/place|string|o|-|shinjuku|場所|
 |ticket/beginner|boolean|o|false|true|初心者かどうか|
+|ticket/tags|Array|o|-|[1,2,3]|タグの配列|
 
 **レスポンス**
 
@@ -163,6 +164,9 @@ curl -v \
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
 
 **リクエスト例**
 ```shell
@@ -170,7 +174,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku","beginner":true}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
 "http://210.140.71.3/tickets"
 ```
 
@@ -233,6 +237,9 @@ curl -v \
 |tickets/user/name|string|ユーザーの名前|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |tickets/user/header_img_url|string|ユーザーのヘッダー画像URL|
+|tickets/tags|Array|タグの配列|
+|tickets/tags/id|int|タグID|
+|tickets/tags/name|string|タグの名前|
 
 **リクエスト例（全てのユーザーが発行した「全ての」チケット一覧）**
 ```shell
@@ -310,6 +317,9 @@ curl -v \
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
 
 **リクエスト例**
 ```shell
@@ -342,6 +352,7 @@ curl -v \
 |ticket/price|int|△|-|2500|金額(更新後)|
 |ticket/place|string|△|-|shibuya|場所(更新後)|
 |ticket/beginner|boolean|△|-|false|初心者かどうか|
+|ticket/tags|Array|△|-|[1,2,3]|タグの配列|
 
 * チケット情報は更新するパラメータが1つ以上必要
 
@@ -362,6 +373,9 @@ curl -v \
 |user/name|string|ユーザーの名前|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
 
 **リクエスト例**
 ```shell
