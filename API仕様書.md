@@ -38,6 +38,7 @@
 |---|---|---|
 |id|int|ユーザーID|
 |email|string|メールアドレス|
+|authentication_token|string|認証トークン|
 
 **リクエスト例**
 ```shell
@@ -74,7 +75,16 @@ curl -v \
 |id|int|ユーザーID|
 |email|string|メールアドレス|
 |authentication_token|string|認証トークン|
-|name|string|名前|
+|username|string|ユーザーネーム|
+|last_name|string|名前（姓）|
+|first_name|string|名前（名）|
+|sex|int|性別（0: 男, 1: 女）|
+|introduction|string|自己紹介|
+|profile_img_url|string|プロフィール画像のURL|
+|header_img_url|string|ヘッダー画像のURL|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
 |teached_num|int|教えた数|
 |learned_num|int|学んだ数|
 
@@ -123,6 +133,8 @@ curl -v \
 |first_name|string|名前（名）|
 |sex|int|性別（0: 男, 1: 女）|
 |introduction|string|自己紹介|
+|profile_img_url|string|プロフィール画像のURL|
+|header_img_url|string|ヘッダー画像のURL|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
