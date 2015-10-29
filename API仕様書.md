@@ -85,6 +85,7 @@ curl -v \
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
+|tags/category_id|int|タグのカテゴリーID|
 |teached_num|int|教えた数|
 |learned_num|int|学んだ数|
 
@@ -138,6 +139,7 @@ curl -v \
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
+|tags/category_id|int|タグのカテゴリーID|
 
 **リクエスト例**
 ```shell
