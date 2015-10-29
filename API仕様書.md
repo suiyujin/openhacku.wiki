@@ -123,8 +123,6 @@ curl -v \
 |first_name|string|名前（名）|
 |sex|int|性別（0: 男, 1: 女）|
 |introduction|string|自己紹介|
-|created_at|string|作成日時|
-|updated_at|string|更新日時|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
