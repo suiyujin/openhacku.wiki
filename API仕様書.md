@@ -29,8 +29,6 @@
 |user/email|string|o|-|hoge@gmail.com|メールアドレス|
 |user/password|string|o|-|hogehoge|パスワード|
 |user/password_confirmation|string|o|-|hogehoge|パスワード確認|
-|user/name|string|o|-|hoge|名前|
-|user/introduction|string|x|-|Hello! hogehogehoge.|自己紹介|
 
 **レスポンス**
 
@@ -38,8 +36,6 @@
 |---|---|---|
 |id|int|ユーザーID|
 |email|string|メールアドレス|
-|name|string|名前|
-|introduction|string|自己紹介|
 
 **リクエスト例**
 ```shell
@@ -47,7 +43,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge","name":"hoge","introduction":"Hello! hogehogehoge."}}' \
+-d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge"}}' \
 "http://210.140.71.3/users"
 ```
 
