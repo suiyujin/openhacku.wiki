@@ -2,7 +2,9 @@
 * [ユーザー関連](#user)
   * [ユーザー登録](#register_user)
   * [ログイン](#login)
+  * [ユーザー情報更新](#update_user)
   * [ログアウト](#logout)
+  * [ユーザー削除](#delete_user)
 * [チケット関連](#ticket)
   * [チケット発行](#create_ticket)
   * [チケット一覧を取得](#get_tickets)
@@ -84,6 +86,89 @@ curl -v \
 -X POST \
 -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}' \
 "http://210.140.71.3/login"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="update_user"> ユーザー情報更新
+
+**エンドポイント**
+
+210.140.71.3/users/【ユーザーID】 (PATCH)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|user/email|string|△|-|hoge2@gmail.com|メールアドレス|
+|user/username|string|△|-|hoge|ユーザーネーム|
+|user/last_name|string|△|-|hogesaki|名前（姓）|
+|user/first_name|string|△|-|hogeo|名前（名）|
+|user/sex|int|△|-|0|性別（0: 男, 1: 女）|
+|user/introduction|string|△|-|hogehogehoge|自己紹介|
+
+* ユーザー情報は更新するパラメータが1つ以上必要
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|チケットID|
+|email|string|メールアドレス|
+|username|string|ユーザーネーム|
+|last_name|string|名前（姓）|
+|first_name|string|名前（名）|
+|sex|int|性別（0: 男, 1: 女）|
+|introduction|string|自己紹介|
+|created_at|string|作成日時|
+|updated_at|string|更新日時|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X PATCH \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"username":"hoge"}}' \
+"http://210.140.71.3/users/1"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="delete_user"> ユーザー削除
+
+**エンドポイント**
+
+210.140.71.3/users/【ユーザーID】 (DELETE)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「User was successfully destroyed.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X DELETE \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/users/1"
 ```
 
 [目次へ](#mokuji)
