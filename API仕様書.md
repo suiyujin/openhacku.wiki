@@ -254,7 +254,7 @@ curl -v \
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
-|user/name|string|ユーザーの名前|
+|user/username|string|ユーザーネーム|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
@@ -328,7 +328,7 @@ curl -v \
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
-|tickets/user/name|string|ユーザーの名前|
+|tickets/user/username|string|ユーザーネーム|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |tickets/user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tickets/tags|Array|タグの配列|
@@ -408,7 +408,7 @@ curl -v \
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
-|user/name|string|ユーザーの名前|
+|user/username|string|ユーザーネーム|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
@@ -464,7 +464,7 @@ curl -v \
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
-|user/name|string|ユーザーの名前|
+|user/username|string|ユーザーネーム|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
