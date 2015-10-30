@@ -294,6 +294,7 @@ curl -v \
 |filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_)|
 |sex|int|x|-|1|性別で絞り込み(指定なし: 全て, 0: 男, 1: 女)|
 |tag_id|int|x|-|1|タグIDで絞り込み|
+|q|string|x|-|ギター|クエリーで検索|
 
 * ソート条件(sort)について
   * デフォルトは新着順（_create_の降順）
