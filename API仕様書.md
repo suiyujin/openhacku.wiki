@@ -381,6 +381,17 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&user_id=1&filter=stock
 
+**リクエスト例（「ギター」というキーワードが含まれているチケット一覧）**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+-d '{"sort":"price","order":"a","limit":5,"filter":"no_bought","q":"ギター"}' \
+"http://210.140.71.3/tickets"
+```
+ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&filter=no_bought&q=ギター
+
 [目次へ](#mokuji)
 
 ---
