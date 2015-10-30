@@ -381,7 +381,7 @@ curl -v \
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&user_id=1&filter=stock
 
-**リクエスト例（「ギター」というキーワードが含まれているチケット一覧）**
+**リクエスト例（「ギター」というキーワードが含まれている「まだ購入されていない」チケット一覧）**
 ```shell
 curl -v \
 -H "Accept: application/json" \
