@@ -720,7 +720,7 @@ curl -v \
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
 |review/score|int|o|-|4|スコア|
-|review/comment|string|o|-|arigato|コメント|
+|review/comment|string|x|-|arigato|コメント|
 |ticket_id|int|o|-|6|チケットID|
 
 **レスポンス**
