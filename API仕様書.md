@@ -85,6 +85,7 @@ curl -v \
 |introduction|string|自己紹介|
 |profile_img_url|string|プロフィール画像のURL|
 |header_img_url|string|ヘッダー画像のURL|
+|review_ave|float|評価の平均値|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
