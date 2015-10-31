@@ -17,8 +17,8 @@
 * [タグ関連](#tag)
   * [カテゴリー一覧を取得](#get_categories)
   * [タグ一覧を取得](#get_tags)
-* [レビュー関連](#tag)
-  * [レビューを投稿](#create_reviews)
+* [レビュー関連](#review)
+  * [レビューを投稿](#create_review)
   * [レビュー一覧を取得](#get_reviews)
 
 ## <a name="user"> ユーザー関連
@@ -741,7 +741,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"review":{"score":4,"comment":"arigato","from_user":{"id":1,"username":"hoge"},"to_user":{"id":2,"username":"fuga"}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"review":{"score":4,"comment":"arigato"},"ticket_id":6}' \
 "http://210.140.71.3/reviews"
 ```
 
@@ -762,103 +762,29 @@ curl -v \
 |---|---|---|---|---|---|
 |user_id|int|○|-|1|ユーザーID|
 
-* ソート条件(sort)について
-  * デフォルトは新着順（_create_の降順）
-  * ただし、filterが_stock_の時のデフォルトはストック降順（最近ストックされたチケットから並ぶ）
-  * _create_以外を指定した場合、指定条件が同じ値のものは新着順にソート
-* user_idについて
-  * filterが_all_または_no_bought_の時に含まれていると、指定したユーザーが発行したチケットのみに絞られる
-  * 含まれていない場合は、全てのユーザーの発行したチケット一覧となる
-    * （ログインしていれば、自分のチケットは購入しないので除いた方が良い？）
-  * filterが_teached_,_learned_,_stock_の時は、必須パラメータとなる
-    * 例(_teached_)：user_idのユーザーが「教えた」チケット一覧
-* フィルタリング(filter)について
-  * デフォルトは_all_（「全ての」チケット一覧）
-  * _no_bought_は「まだ購入されていない」チケット一覧
-  * 下記のフィルタリングには**user_idが必要**
-    * _teached_（「教えた」チケット一覧）
-    * _learned_（「学んだ」チケット一覧）
-    * _stock_（「保存」チケット一覧）
-      * 「保存」しているチケットが購入された場合は、一覧から消える（購入済みとかを表示するほうが良い？）
-* クエリーで検索(q)について
-  * チケットのタイトル、内容、タグの名前に部分一致したチケットを全て表示している
-
 **レスポンス**
 
 |フィールド|型|説明|
 |---|---|---|
-|tickets|Array|チケットの配列|
-|tickets/id|int|チケットID|
-|tickets/title|string|タイトル|
-|tickets/body|string|説明|
-|tickets/time|float|時間|
-|tickets/price|int|金額|
-|tickets/place|string|場所|
-|tickets/beginner|boolean|初心者かどうか|
-|tickets/created_at|string|作成日時|
-|tickets/updated_at|string|更新日時|
-|tickets/user/id|int|ユーザーID|
-|tickets/user/username|string|ユーザーネーム|
-|tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
-|tickets/user/header_img_url|string|ユーザーのヘッダー画像URL|
-|tickets/tags|Array|タグの配列|
-|tickets/tags/id|int|タグID|
-|tickets/tags/name|string|タグの名前|
+|reviews|Array|レビューの配列|
+|reviews/id|int|レビューID|
+|reviews/score|int|スコア|
+|reviews/comment|string|コメント|
+|reviews/from_user/id|int|評価したユーザーID|
+|reviews/from_user/username|string|評価したユーザーネーム|
+|reviews/to_user/id|int|評価されたユーザーID|
+|reviews/to_user/username|string|評価されたユーザーネーム|
 
-**リクエスト例（全てのユーザーが発行した「全ての」チケット一覧）**
+**リクエスト例**
 ```shell
 curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
--d '{"sort":"price","order":"a","limit":5,"offset":10}' \
-"http://210.140.71.3/tickets"
+-d '{"user_id":1}' \
+"http://210.140.71.3/reviews"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
-
-**リクエスト例（指定したユーザーが発行した「まだ購入されていない」チケット一覧）**
-```shell
-curl -v \
--H "Accept: application/json" \
--H "Content-type: application/json" \
--X GET \
--d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"no_bought"}' \
-"http://210.140.71.3/tickets"
-```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
-
-**リクエスト例（指定したユーザーが「学んだ」チケット一覧）**
-```shell
-curl -v \
--H "Accept: application/json" \
--H "Content-type: application/json" \
--X GET \
--d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"learned"}' \
-"http://210.140.71.3/tickets"
-```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=learned
-
-**リクエスト例（指定したユーザーが「保存」しているチケット一覧）**
-```shell
-curl -v \
--H "Accept: application/json" \
--H "Content-type: application/json" \
--X GET \
--d '{"limit":5,"user_id":1,"filter":"stock"}' \
-"http://210.140.71.3/tickets"
-```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&user_id=1&filter=stock
-
-**リクエスト例（「ギター」というキーワードが含まれている「まだ購入されていない」チケット一覧）**
-```shell
-curl -v \
--H "Accept: application/json" \
--H "Content-type: application/json" \
--X GET \
--d '{"sort":"price","order":"a","limit":5,"filter":"no_bought","q":"ギター"}' \
-"http://210.140.71.3/tickets"
-```
-ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&filter=no_bought&q=ギター
+ブラウザで見る場合 : http://210.140.71.3/reviews.json?user_id=1
 
 [目次へ](#mokuji)
 
