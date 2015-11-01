@@ -795,6 +795,7 @@ curl -v \
 |reviews/id|int|レビューID|
 |reviews/score|int|スコア|
 |reviews/comment|string|コメント|
+|reviews/created_at|string|投稿日時|
 |reviews/from_user/id|int|評価したユーザーID|
 |reviews/from_user/username|string|評価したユーザーネーム|
 |reviews/to_user/id|int|評価されたユーザーID|
