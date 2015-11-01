@@ -260,6 +260,7 @@ curl -v \
 |price|int|金額|
 |place|string|場所|
 |beginner|boolean|初心者かどうか|
+|stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -339,6 +340,7 @@ curl -v \
 |tickets/price|int|金額|
 |tickets/place|string|場所|
 |tickets/beginner|boolean|初心者かどうか|
+|tickets/stocked_num|int|お気に入りされている数|
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
@@ -430,6 +432,7 @@ curl -v \
 |price|int|金額|
 |place|string|場所|
 |beginner|boolean|初心者かどうか|
+|stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -486,6 +489,7 @@ curl -v \
 |price|int|金額|
 |place|string|場所|
 |beginner|boolean|初心者かどうか|
+|stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
