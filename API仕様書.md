@@ -151,7 +151,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X PATCH \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"username":"hoge"}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","username":"hoge"}}' \
 "http://210.140.71.3/users/1"
 ```
 
