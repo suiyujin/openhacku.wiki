@@ -86,12 +86,13 @@ curl -v \
 |profile_img_url|string|プロフィール画像のURL|
 |header_img_url|string|ヘッダー画像のURL|
 |review_ave|float|評価の平均値|
+|teached_num|int|教えた数|
+|learned_num|int|学んだ数|
+|stock_num|int|お気に入りしている数|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
 |tags/category_id|int|タグのカテゴリーID|
-|teached_num|int|教えた数|
-|learned_num|int|学んだ数|
 
 **リクエスト例**
 ```shell
@@ -141,6 +142,9 @@ curl -v \
 |profile_img_url|string|プロフィール画像のURL|
 |header_img_url|string|ヘッダー画像のURL|
 |review_ave|float|評価の平均値|
+|teached_num|int|教えた数|
+|learned_num|int|学んだ数|
+|stock_num|int|お気に入りしている数|
 |tags|Array|タグの配列|
 |tags/id|int|タグID|
 |tags/name|string|タグの名前|
