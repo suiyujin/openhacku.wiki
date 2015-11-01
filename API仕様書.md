@@ -246,7 +246,7 @@ curl -v \
 |ticket/time|float|o|-|2.0|時間|
 |ticket/price|int|o|-|2000|金額|
 |ticket/skype|boolean|o|-|true|場所（Skype）|
-|ticket/hangout|boolean|o|-|false|場所（Hangout）|
+|ticket/hangouts|boolean|o|-|false|場所（Hangouts）|
 |ticket/offline_place|string|x|-|shinjuku|場所（オフライン）|
 |ticket/beginner|boolean|o|false|true|初心者かどうか|
 |ticket/tags|Array|o|-|[1,2,3]|タグの配列|
@@ -261,7 +261,7 @@ curl -v \
 |time|float|時間|
 |price|int|金額|
 |skype|boolean|場所（Skype）|
-|hangout|boolean|場所（Hangout）|
+|hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
@@ -281,7 +281,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"skype":true,"hangout":false,"offline_place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"skype":true,"hangouts":false,"offline_place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
 "http://210.140.71.3/tickets"
 ```
 
@@ -345,7 +345,7 @@ curl -v \
 |tickets/time|float|時間|
 |tickets/price|int|金額|
 |tickets/skype|boolean|場所（Skype）|
-|tickets/hangout|boolean|場所（Hangout）|
+|tickets/hangouts|boolean|場所（Hangouts）|
 |tickets/offline_place|string|場所（オフライン）|
 |tickets/beginner|boolean|初心者かどうか|
 |tickets/stocked_num|int|お気に入りされている数|
@@ -439,7 +439,7 @@ curl -v \
 |time|float|時間|
 |price|int|金額|
 |skype|boolean|場所（Skype）|
-|hangout|boolean|場所（Hangout）|
+|hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
@@ -483,7 +483,7 @@ curl -v \
 |ticket/time|float|△|-|2.5|時間|
 |ticket/price|int|△|-|2500|金額|
 |ticket/skype|boolean|△|-|true|場所（Skype）|
-|ticket/hangout|boolean|△|-|false|場所（Hangout）|
+|ticket/hangouts|boolean|△|-|false|場所（Hangouts）|
 |ticket/offline_place|string|△|-|shinjuku|場所（オフライン）|
 |ticket/beginner|boolean|△|-|false|初心者かどうか|
 |ticket/tags|Array|△|-|[1,2,3]|タグの配列|
@@ -500,7 +500,7 @@ curl -v \
 |time|float|時間|
 |price|int|金額|
 |skype|boolean|場所（Skype）|
-|hangout|boolean|場所（Hangout）|
+|hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
