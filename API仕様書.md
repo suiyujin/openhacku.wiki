@@ -11,6 +11,7 @@
   * [チケット一覧を取得](#get_tickets)
   * [チケット詳細を取得](#details_ticket)
   * [チケット更新](#update_ticket)
+  * [チケット購入申請](#apply_ticket)
   * [チケット購入](#buy_ticket)
   * [チケットお気に入り](#stock_ticket)
   * [チケットお気に入り解除](#unstock_ticket)
@@ -315,6 +316,7 @@ curl -v \
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
+|applied_num|int|購入申請の数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -350,7 +352,7 @@ curl -v \
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
-|sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _popular_)|
+|sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _popular_,_noticed_)|
 |order|string|x|d|a|ソート順(a:昇順, b:降順)|
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
@@ -366,6 +368,7 @@ curl -v \
   * デフォルトは新着順（_create_の降順）
   * ただし、filterが_stock_の時のデフォルトはストック降順（最近ストックされたチケットから並ぶ）
   * _popular_の時はお気に入りされている数が多い順に並ぶ（orderの指定は無視される）
+  * _noticed_の時は購入申請の数が多い順に並ぶ（注目のチケット・orderの指定は無視される）
   * _create_以外を指定した場合、指定条件が同じ値のものは新着順にソート
 * user_idについて
   * filterが_all_または_no_bought_の時に含まれていると、指定したユーザーが発行したチケットのみに絞られる
@@ -399,6 +402,7 @@ curl -v \
 |tickets/offline_place|string|場所（オフライン）|
 |tickets/beginner|boolean|初心者かどうか|
 |tickets/stocked_num|int|お気に入りされている数|
+|tickets/applied_num|int|購入申請の数|
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
@@ -493,6 +497,7 @@ curl -v \
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
+|applied_num|int|購入申請の数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -554,6 +559,7 @@ curl -v \
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
+|applied_num|int|購入申請の数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
@@ -572,6 +578,39 @@ curl -v \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
 "http://210.140.71.3/tickets/1"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="apply_ticket"> チケット購入申請
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】/apply (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|comment|string|x|-|I will teach it!|一言コメント|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「Ticket was successfully applied.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"comment":"I will teach it!"}' \
+"http://210.140.71.3/tickets/6/apply"
 ```
 
 [目次へ](#mokuji)
@@ -610,7 +649,7 @@ curl -v \
 
 ---
 
-### <a name="stock_ticket"> チケット保存
+### <a name="stock_ticket"> チケットお気に入り
 
 **エンドポイント**
 
@@ -642,7 +681,7 @@ curl -v \
 
 ---
 
-### <a name="unstock_ticket"> チケット保存解除
+### <a name="unstock_ticket"> チケットお気に入り解除
 
 **エンドポイント**
 
