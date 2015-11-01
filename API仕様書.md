@@ -245,7 +245,9 @@ curl -v \
 |ticket/body|string|o|-|hoge|説明|
 |ticket/time|float|o|-|2.0|時間|
 |ticket/price|int|o|-|2000|金額|
-|ticket/place|string|o|-|shinjuku|場所|
+|ticket/skype|boolean|o|-|true|場所（Skype）|
+|ticket/hangout|boolean|o|-|false|場所（Hangout）|
+|ticket/offline_place|string|x|-|shinjuku|場所（オフライン）|
 |ticket/beginner|boolean|o|false|true|初心者かどうか|
 |ticket/tags|Array|o|-|[1,2,3]|タグの配列|
 
@@ -258,7 +260,9 @@ curl -v \
 |body|string|説明|
 |time|float|時間|
 |price|int|金額|
-|place|string|場所|
+|skype|boolean|場所（Skype）|
+|hangout|boolean|場所（Hangout）|
+|offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
@@ -340,7 +344,9 @@ curl -v \
 |tickets/body|string|説明|
 |tickets/time|float|時間|
 |tickets/price|int|金額|
-|tickets/place|string|場所|
+|tickets/skype|boolean|場所（Skype）|
+|tickets/hangout|boolean|場所（Hangout）|
+|tickets/offline_place|string|場所（オフライン）|
 |tickets/beginner|boolean|初心者かどうか|
 |tickets/stocked_num|int|お気に入りされている数|
 |tickets/created_at|string|作成日時|
@@ -432,7 +438,9 @@ curl -v \
 |body|string|説明|
 |time|float|時間|
 |price|int|金額|
-|place|string|場所|
+|skype|boolean|場所（Skype）|
+|hangout|boolean|場所（Hangout）|
+|offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
@@ -470,11 +478,13 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
-|ticket/title|string|△|-|updatetest|タイトル(更新後)|
-|ticket/body|string|△|-|updatehoge|説明(更新後)|
-|ticket/time|float|△|-|2.5|時間(更新後)|
-|ticket/price|int|△|-|2500|金額(更新後)|
-|ticket/place|string|△|-|shibuya|場所(更新後)|
+|ticket/title|string|△|-|updatetest|タイトル|
+|ticket/body|string|△|-|updatehoge|説明|
+|ticket/time|float|△|-|2.5|時間|
+|ticket/price|int|△|-|2500|金額|
+|ticket/skype|boolean|△|-|true|場所（Skype）|
+|ticket/hangout|boolean|△|-|false|場所（Hangout）|
+|ticket/offline_place|string|△|-|shinjuku|場所（オフライン）|
 |ticket/beginner|boolean|△|-|false|初心者かどうか|
 |ticket/tags|Array|△|-|[1,2,3]|タグの配列|
 
@@ -489,7 +499,9 @@ curl -v \
 |body|string|説明|
 |time|float|時間|
 |price|int|金額|
-|place|string|場所|
+|skype|boolean|場所（Skype）|
+|hangout|boolean|場所（Hangout）|
+|offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
 |stocked_num|int|お気に入りされている数|
 |created_at|string|作成日時|
