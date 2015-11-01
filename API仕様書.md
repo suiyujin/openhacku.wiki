@@ -3,6 +3,7 @@
   * [ユーザー登録](#register_user)
   * [ログイン](#login)
   * [ユーザー情報更新](#update_user)
+  * [ユーザーのタグ選択](#select_tags_user)
   * [ユーザー削除](#delete_user)
   * [ログアウト](#logout)
 * [チケット関連](#ticket)
@@ -158,6 +159,55 @@ curl -v \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","username":"hoge"}}' \
 "http://210.140.71.3/users/1"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="select_tags_user"> ユーザーのタグ選択
+
+**エンドポイント**
+
+210.140.71.3/users/【ユーザーID】/select_tags (POST)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|user/tags|Array|o|-|[1,2,3,4,5]|選択したタグIDの配列|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|チケットID|
+|email|string|メールアドレス|
+|username|string|ユーザーネーム|
+|last_name|string|名前（姓）|
+|first_name|string|名前（名）|
+|sex|int|性別（0: 男, 1: 女）|
+|introduction|string|自己紹介|
+|profile_img_url|string|プロフィール画像のURL|
+|header_img_url|string|ヘッダー画像のURL|
+|review_ave|float|評価の平均値|
+|teached_num|int|教えた数|
+|learned_num|int|学んだ数|
+|stock_num|int|お気に入りしている数|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
+|tags/category_id|int|タグのカテゴリーID|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X POST \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","username":"hoge"}}' \
+"http://210.140.71.3/users/1/select_tags"
 ```
 
 [目次へ](#mokuji)
