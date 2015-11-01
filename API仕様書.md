@@ -669,7 +669,7 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
-|bought_user_id|int|o|-|2|ログイン時に取得した認証トークン|
+|teacher_id|int|o|-|2|先生のユーザーID|
 
 **レスポンス**
 
@@ -683,7 +683,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X PATCH \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"bought_user_id":2}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"teacher_id":2}' \
 "http://210.140.71.3/tickets/1/select_teacher"
 ```
 
