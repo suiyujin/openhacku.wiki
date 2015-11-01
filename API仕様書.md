@@ -10,6 +10,7 @@
   * [チケット発行](#create_ticket)
   * [チケット一覧を取得](#get_tickets)
   * [チケット詳細を取得](#details_ticket)
+  * [チケットの購入申請一覧を取得](#apply_list_ticket)
   * [チケット更新](#update_ticket)
   * [チケット購入申請](#apply_ticket)
   * [チケット購入](#buy_ticket)
@@ -522,6 +523,45 @@ curl -v \
 
 ---
 
+### <a name="apply_list_ticket"> チケットの購入申請一覧を取得
+※認証必要なし(誰でも見られる)
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】/apply (GET)
+
+**リクエストパラメータ**
+
+なし
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|apply_list|Array|購入申請の配列|
+|apply_list/id|int|購入申請ID|
+|apply_list/comment|string|一言コメント|
+|apply_list/ticket_id|int|チケットID|
+|apply_list/created_at|string|作成日時|
+|apply_list/user/id|int|ユーザーID|
+|apply_list/user/last_name|string|ユーザーの名前（姓）|
+|apply_list/user/first_name|string|ユーザーの名前（名）|
+|apply_list/user/profile_img_url|string|ユーザーのプロフィール画像URL|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+"http://210.140.71.3/tickets/1/apply"
+```
+ブラウザで見る場合 : http://210.140.71.3/tickets/1/apply.json
+
+[目次へ](#mokuji)
+
+---
+
 ### <a name="update_ticket"> チケット更新
 
 **エンドポイント**
@@ -747,6 +787,7 @@ curl -v \
 
 ## <a name="tag"> タグ関連
 ### <a name="get_categories"> カテゴリー一覧を取得
+※認証必要なし(誰でも見られる)
 
 **エンドポイント**
 
@@ -780,6 +821,7 @@ curl -v \
 ---
 
 ### <a name="get_tags"> タグ一覧を取得
+※認証必要なし(誰でも見られる)
 
 **エンドポイント**
 
