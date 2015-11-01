@@ -13,7 +13,7 @@
   * [チケットの購入申請一覧を取得](#apply_list_ticket)
   * [チケット更新](#update_ticket)
   * [チケット購入申請](#apply_ticket)
-  * [チケット購入](#buy_ticket)
+  * [チケット購入決定](#select_teacher_ticket)
   * [チケットお気に入り](#stock_ticket)
   * [チケットお気に入り解除](#unstock_ticket)
   * [チケット削除](#delete_ticket)
@@ -657,17 +657,19 @@ curl -v \
 
 ---
 
-### <a name="buy_ticket"> チケット購入
+### <a name="select_teacher_ticket"> チケット購入決定
+※チケットを購入してもらう先生を決定する
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/buy (PATCH)
+210.140.71.3/tickets/【チケットID】/select_teacher (PATCH)
 
 **リクエストパラメータ**
 
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+|bought_user_id|int|o|-|2|ログイン時に取得した認証トークン|
 
 **レスポンス**
 
@@ -681,8 +683,8 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X PATCH \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/tickets/6/buy"
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"bought_user_id":2}' \
+"http://210.140.71.3/tickets/1/select_teacher"
 ```
 
 [目次へ](#mokuji)
