@@ -281,7 +281,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"skype":1,"hangout":0,"offline_place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
 "http://210.140.71.3/tickets"
 ```
 
