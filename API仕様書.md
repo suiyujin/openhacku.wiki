@@ -554,9 +554,9 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
-"http://210.140.71.3/tickets/1/apply"
+"http://210.140.71.3/tickets/34/apply"
 ```
-ブラウザで見る場合 : http://210.140.71.3/tickets/1/apply.json
+ブラウザで見る場合 : http://210.140.71.3/tickets/34/apply.json
 
 [目次へ](#mokuji)
 
