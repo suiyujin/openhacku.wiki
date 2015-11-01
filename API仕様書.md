@@ -206,7 +206,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X POST \
--d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","username":"hoge"}}' \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","tags":[1,2,3,4,5]}}' \
 "http://210.140.71.3/users/1/select_tags"
 ```
 
