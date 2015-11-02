@@ -28,7 +28,7 @@
 ### <a name="register_user"> ユーザー登録
 **エンドポイント**
 
-210.140.71.3/users (POST)
+210.140.71.3/users.json (POST)
 
 **リクエストパラメータ**
 
@@ -53,7 +53,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge","password_confirmation":"hogehoge"}}' \
-"http://210.140.71.3/users"
+"http://210.140.71.3/users.json"
 ```
 
 [目次へ](#mokuji)
@@ -65,7 +65,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/login (POST)
+210.140.71.3/login.json (POST)
 
 **リクエストパラメータ**
 
@@ -104,7 +104,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"email":"hoge@gmail.com","password":"hogehoge"}}' \
-"http://210.140.71.3/login"
+"http://210.140.71.3/login.json"
 ```
 
 [目次へ](#mokuji)
@@ -115,7 +115,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/users/【ユーザーID】 (PATCH)
+210.140.71.3/users/【ユーザーID】.json (PATCH)
 
 **リクエストパラメータ**
 
@@ -160,7 +160,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","username":"hoge"}}' \
-"http://210.140.71.3/users/1"
+"http://210.140.71.3/users/1.json"
 ```
 
 [目次へ](#mokuji)
@@ -171,7 +171,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/users/【ユーザーID】/select_tags (POST)
+210.140.71.3/users/【ユーザーID】/select_tags.json (POST)
 
 **リクエストパラメータ**
 
@@ -209,7 +209,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","tags":[1,2,3,4,5]}}' \
-"http://210.140.71.3/users/1/select_tags"
+"http://210.140.71.3/users/1/select_tags.json"
 ```
 
 [目次へ](#mokuji)
@@ -220,7 +220,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/users/【ユーザーID】 (DELETE)
+210.140.71.3/users/【ユーザーID】.json (DELETE)
 
 **リクエストパラメータ**
 
@@ -241,7 +241,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X DELETE \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/users/1"
+"http://210.140.71.3/users/1.json"
 ```
 
 [目次へ](#mokuji)
@@ -253,7 +253,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/logout (DELETE)
+210.140.71.3/logout.json (DELETE)
 
 **リクエストパラメータ**
 
@@ -274,7 +274,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X DELETE \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/logout"
+"http://210.140.71.3/logout.json"
 ```
 
 [目次へ](#mokuji)
@@ -286,7 +286,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets (POST)
+210.140.71.3/tickets.json (POST)
 
 **リクエストパラメータ**
 
@@ -335,7 +335,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"test","body":"hoge","time":2.0,"price":2000,"skype":true,"hangouts":false,"offline_place":"shinjuku","beginner":true,"tags":[1,2,3]}}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 
 [目次へ](#mokuji)
@@ -347,7 +347,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets (GET)
+210.140.71.3/tickets.json (GET)
 
 **リクエストパラメータ**
 
@@ -421,7 +421,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"sort":"price","order":"a","limit":5,"offset":10}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&offset=10
 
@@ -432,7 +432,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"no_bought"}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=no_bought
 
@@ -443,7 +443,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"sort":"price","order":"a","limit":5,"user_id":1,"filter":"learned"}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&user_id=1&filter=learned
 
@@ -454,7 +454,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"limit":5,"user_id":1,"filter":"stock"}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?limit=5&user_id=1&filter=stock
 
@@ -465,7 +465,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"sort":"price","order":"a","limit":5,"filter":"no_bought","q":"ギター"}' \
-"http://210.140.71.3/tickets"
+"http://210.140.71.3/tickets.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets.json?sort=price&order=a&limit=5&filter=no_bought&q=ギター
 
@@ -478,7 +478,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】 (GET)
+210.140.71.3/tickets/【チケットID】.json (GET)
 
 **リクエストパラメータ**
 
@@ -515,7 +515,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
-"http://210.140.71.3/tickets/1"
+"http://210.140.71.3/tickets/1.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets/1.json
 
@@ -528,7 +528,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/apply (GET)
+210.140.71.3/tickets/【チケットID】/apply.json (GET)
 
 **リクエストパラメータ**
 
@@ -554,7 +554,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
-"http://210.140.71.3/tickets/34/apply"
+"http://210.140.71.3/tickets/34/apply.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/tickets/34/apply.json
 
@@ -566,7 +566,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】 (PATCH)
+210.140.71.3/tickets/【チケットID】.json (PATCH)
 
 **リクエストパラメータ**
 
@@ -617,7 +617,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
-"http://210.140.71.3/tickets/1"
+"http://210.140.71.3/tickets/1.json"
 ```
 
 [目次へ](#mokuji)
@@ -628,7 +628,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/apply (POST)
+210.140.71.3/tickets/【チケットID】/apply.json (POST)
 
 **リクエストパラメータ**
 
@@ -650,7 +650,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"comment":"I will teach it!"}' \
-"http://210.140.71.3/tickets/6/apply"
+"http://210.140.71.3/tickets/6/apply.json"
 ```
 
 [目次へ](#mokuji)
@@ -662,7 +662,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/select_teacher (PATCH)
+210.140.71.3/tickets/【チケットID】/select_teacher.json (PATCH)
 
 **リクエストパラメータ**
 
@@ -684,7 +684,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"teacher_id":2}' \
-"http://210.140.71.3/tickets/1/select_teacher"
+"http://210.140.71.3/tickets/1/select_teacher.json"
 ```
 
 [目次へ](#mokuji)
@@ -695,7 +695,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/stock (POST)
+210.140.71.3/tickets/【チケットID】/stock.json (POST)
 
 **リクエストパラメータ**
 
@@ -716,7 +716,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/tickets/6/stock"
+"http://210.140.71.3/tickets/6/stock.json"
 ```
 
 [目次へ](#mokuji)
@@ -727,7 +727,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/stock (DELETE)
+210.140.71.3/tickets/【チケットID】/stock.json (DELETE)
 
 **リクエストパラメータ**
 
@@ -748,7 +748,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X DELETE \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/tickets/6/stock"
+"http://210.140.71.3/tickets/6/stock.json"
 ```
 
 [目次へ](#mokuji)
@@ -759,7 +759,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】 (DELETE)
+210.140.71.3/tickets/【チケットID】.json (DELETE)
 
 **リクエストパラメータ**
 
@@ -780,7 +780,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X DELETE \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
-"http://210.140.71.3/tickets/1"
+"http://210.140.71.3/tickets/1.json"
 ```
 
 [目次へ](#mokuji)
@@ -793,7 +793,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/categories (GET)
+210.140.71.3/categories.json (GET)
 
 **リクエストパラメータ**
 
@@ -813,7 +813,7 @@ curl -v \
 -H "Accept: application/json" \
 -H "Content-type: application/json" \
 -X GET \
-"http://210.140.71.3/categories"
+"http://210.140.71.3/categories.json"
 ```
 
 ブラウザで見る場合 : http://210.140.71.3/categories.json
@@ -827,7 +827,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tags (GET)
+210.140.71.3/tags.json (GET)
 
 **リクエストパラメータ**
 
@@ -856,7 +856,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"category_id":1}' \
-"http://210.140.71.3/tags"
+"http://210.140.71.3/tags.json"
 ```
 
 ブラウザで見る場合 : http://210.140.71.3/tags.json?category_id=1
@@ -870,7 +870,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/rebiews (POST)
+210.140.71.3/rebiews.json (POST)
 
 **リクエストパラメータ**
 
@@ -900,7 +900,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X POST \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"review":{"score":4,"comment":"arigato"},"ticket_id":6}' \
-"http://210.140.71.3/reviews"
+"http://210.140.71.3/reviews.json"
 ```
 
 [目次へ](#mokuji)
@@ -912,7 +912,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/reviews (GET)
+210.140.71.3/reviews.json (GET)
 
 **リクエストパラメータ**
 
@@ -941,7 +941,7 @@ curl -v \
 -H "Content-type: application/json" \
 -X GET \
 -d '{"user_id":1}' \
-"http://210.140.71.3/reviews"
+"http://210.140.71.3/reviews.json"
 ```
 ブラウザで見る場合 : http://210.140.71.3/reviews.json?user_id=1
 
