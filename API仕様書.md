@@ -358,7 +358,7 @@ curl -v \
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
 |user_id|int|△(filterの値による)|-|1|ユーザーID|
-|filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_)|
+|filter|string|x|_all_|_learned_|フィルタリング(_all_, _no_bought_, _teached_, _learned_, _stock_, _matching_)|
 |sex|int|x|-|1|性別で絞り込み(指定なし: 全て, 0: 男, 1: 女)|
 |place|string|x|-|online|場所で絞り込み(指定なし: 全て, _online_: オンライン, _offline_: オフライン)|
 |beginner|int|x|-|1|スキルで絞り込み(指定なし: 全て, 0: 初心者以外, 1: 初心者のみ)|
@@ -375,7 +375,7 @@ curl -v \
   * filterが_all_または_no_bought_の時に含まれていると、指定したユーザーが発行したチケットのみに絞られる
   * 含まれていない場合は、全てのユーザーの発行したチケット一覧となる
     * （ログインしていれば、自分のチケットは購入しないので除いた方が良い？）
-  * filterが_teached_,_learned_,_stock_の時は、必須パラメータとなる
+  * filterが_teached_,_learned_,_stock_,_matching_の時は、必須パラメータとなる
     * 例(_teached_)：user_idのユーザーが「教えた」チケット一覧
 * フィルタリング(filter)について
   * デフォルトは_all_（「全ての」チケット一覧）
@@ -385,6 +385,7 @@ curl -v \
     * _learned_（「学んだ」チケット一覧）
     * _stock_（「お気に入り」チケット一覧）
       * 「お気に入り」しているチケットが購入された場合は、一覧から消える（購入済みとかを表示するほうが良い？）
+    * _matching_（「マッチングした」チケット一覧）
 * クエリーで検索(q)について
   * チケットのタイトル、内容、タグの名前に部分一致したチケットを全て表示している
 
