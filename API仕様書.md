@@ -405,6 +405,7 @@ curl -v \
 |tickets/beginner|boolean|初心者かどうか|
 |tickets/stocked_num|int|お気に入りされている数|
 |tickets/applied_num|int|購入申請の数|
+|tickets/read_flag|boolean|既読済みか**（filter=_matching_の時のみ）**|
 |tickets/created_at|string|作成日時|
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
