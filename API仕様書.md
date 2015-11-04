@@ -12,6 +12,7 @@
   * [チケット詳細を取得](#details_ticket)
   * [チケットの購入申請一覧を取得](#apply_list_ticket)
   * [チケット更新](#update_ticket)
+  * [チケットを既読化](#read_ticket)
   * [チケット購入申請](#apply_ticket)
   * [チケット購入決定](#select_teacher_ticket)
   * [チケットお気に入り](#stock_ticket)
@@ -620,6 +621,39 @@ curl -v \
 -X PATCH \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"},"ticket":{"title":"updatetest"}}' \
 "http://210.140.71.3/tickets/1.json"
+```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="read_ticket"> チケット既読化
+※マッチングしたチケットを既読化する
+
+**エンドポイント**
+
+210.140.71.3/tickets/【チケットID】/read.json (PATCH)
+
+**リクエストパラメータ**
+
+|パラメータ|型|必須|デフォルト値|サンプル値|説明|
+|---|---|---|---|---|---|
+|user/token|string|o|-|5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP|ログイン時に取得した認証トークン|
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|message|string|成功した場合は「Ticket was successfully read.」|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X PATCH \
+-d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP"}}' \
+"http://210.140.71.3/tickets/6/read.json"
 ```
 
 [目次へ](#mokuji)
