@@ -4,6 +4,7 @@
   * [ログイン](#login)
   * [ユーザー情報更新](#update_user)
   * [ユーザーのタグ選択](#select_tags_user)
+  * [ユーザー詳細を取得](#details_user)
   * [ユーザー削除](#delete_user)
   * [ログアウト](#logout)
 * [チケット関連](#ticket)
@@ -212,6 +213,53 @@ curl -v \
 -d '{"user":{"token":"5jqnwsTAZ6x9gN9J1yEACaYppQyprSPP","tags":[1,2,3,4,5]}}' \
 "http://210.140.71.3/users/1/select_tags.json"
 ```
+
+[目次へ](#mokuji)
+
+---
+
+### <a name="details_user"> ユーザー詳細を取得
+※認証必要なし(誰でも見られる)
+
+**エンドポイント**
+
+210.140.71.3/users/【チケットID】.json (GET)
+
+**リクエストパラメータ**
+
+なし
+
+**レスポンス**
+
+|フィールド|型|説明|
+|---|---|---|
+|id|int|ユーザーID|
+|email|string|メールアドレス|
+|username|string|ユーザーネーム|
+|last_name|string|名前（姓）|
+|first_name|string|名前（名）|
+|sex|int|性別（0: 男, 1: 女）|
+|introduction|string|自己紹介|
+|profile_img_url|string|プロフィール画像のURL|
+|header_img_url|string|ヘッダー画像のURL|
+|review_ave|float|評価の平均値|
+|teached_num|int|教えた数|
+|learned_num|int|学んだ数|
+|stock_num|int|お気に入りしている数|
+|tags|Array|タグの配列|
+|tags/id|int|タグID|
+|tags/name|string|タグの名前|
+|tags/category_id|int|タグのカテゴリーID|
+
+**リクエスト例**
+```shell
+curl -v \
+-H "Accept: application/json" \
+-H "Content-type: application/json" \
+-X GET \
+"http://210.140.71.3/users/1.json"
+```
+ブラウザで見る場合 : http://210.140.71.3/users/1.json
 
 [目次へ](#mokuji)
 
