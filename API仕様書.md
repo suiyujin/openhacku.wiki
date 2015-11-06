@@ -552,6 +552,7 @@ curl -v \
 |hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
+|bought_user_id|int|チケットを買ったユーザーのID|
 |stocked_num|int|お気に入りされている数|
 |applied_num|int|購入申請の数|
 |created_at|string|作成日時|
