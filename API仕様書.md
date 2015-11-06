@@ -407,7 +407,7 @@ curl -v \
 |パラメータ|型|必須|デフォルト値|サンプル値|説明|
 |---|---|---|---|---|---|
 |sort|string|x|_create_|_price_|ソート条件(_create_, _time_, _price_, _popular_,_noticed_)|
-|order|string|x|d|a|ソート順(a:昇順, b:降順)|
+|order|string|x|d|a|ソート順(a:昇順, d:降順)|
 |limit|int|x|10|5|取得する件数の上限|
 |offset|int|x|0|10|取得開始位置(10の時は11個目から取得)|
 |user_id|int|△(filterの値による)|-|1|ユーザーID|
