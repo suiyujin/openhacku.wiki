@@ -117,7 +117,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/users/【ユーザーID】.json (PATCH)
+210.140.71.3/users/【ユーザーID】.json (PATCH or PUT or POST)
 
 **リクエストパラメータ**
 
@@ -365,12 +365,14 @@ curl -v \
 |hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
+|bought_user_id|int|チケットを買ったユーザーのID|
 |stocked_num|int|お気に入りされている数|
 |applied_num|int|購入申請の数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
 |user/username|string|ユーザーネーム|
+|user/review_ave|float|ユーザーの評価の平均値|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
@@ -452,6 +454,7 @@ curl -v \
 |tickets/hangouts|boolean|場所（Hangouts）|
 |tickets/offline_place|string|場所（オフライン）|
 |tickets/beginner|boolean|初心者かどうか|
+|tickets/bought_user_id|int|チケットを買ったユーザーのID|
 |tickets/stocked_num|int|お気に入りされている数|
 |tickets/applied_num|int|購入申請の数|
 |tickets/read_flag|boolean|既読済みか**（filter=_matching_の時のみ）**|
@@ -459,6 +462,7 @@ curl -v \
 |tickets/updated_at|string|更新日時|
 |tickets/user/id|int|ユーザーID|
 |tickets/user/username|string|ユーザーネーム|
+|tickets/user/review_ave|float|ユーザーの評価の平均値|
 |tickets/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |tickets/user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tickets/tags|Array|タグの配列|
@@ -554,6 +558,7 @@ curl -v \
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
 |user/username|string|ユーザーネーム|
+|user/review_ave|float|ユーザーの評価の平均値|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
@@ -597,6 +602,7 @@ curl -v \
 |apply_list/user/id|int|ユーザーID|
 |apply_list/user/last_name|string|ユーザーの名前（姓）|
 |apply_list/user/first_name|string|ユーザーの名前（名）|
+|apply_list/user/review_ave|float|ユーザーの評価の平均値|
 |apply_list/user/profile_img_url|string|ユーザーのプロフィール画像URL|
 
 **リクエスト例**
@@ -617,7 +623,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】.json (PATCH)
+210.140.71.3/tickets/【チケットID】.json (PATCH or PUT or POST)
 
 **リクエストパラメータ**
 
@@ -649,12 +655,14 @@ curl -v \
 |hangouts|boolean|場所（Hangouts）|
 |offline_place|string|場所（オフライン）|
 |beginner|boolean|初心者かどうか|
+|bought_user_id|int|チケットを買ったユーザーのID|
 |stocked_num|int|お気に入りされている数|
 |applied_num|int|購入申請の数|
 |created_at|string|作成日時|
 |updated_at|string|更新日時|
 |user/id|int|ユーザーID|
 |user/username|string|ユーザーネーム|
+|user/review_ave|float|ユーザーの評価の平均値|
 |user/profile_img_url|string|ユーザーのプロフィール画像URL|
 |user/header_img_url|string|ユーザーのヘッダー画像URL|
 |tags|Array|タグの配列|
@@ -680,7 +688,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/read.json (PATCH)
+210.140.71.3/tickets/【チケットID】/read.json (PATCH or PUT or POST)
 
 **リクエストパラメータ**
 
@@ -746,7 +754,7 @@ curl -v \
 
 **エンドポイント**
 
-210.140.71.3/tickets/【チケットID】/select_teacher.json (PATCH)
+210.140.71.3/tickets/【チケットID】/select_teacher.json (PATCH or PUT or POST)
 
 **リクエストパラメータ**
 
