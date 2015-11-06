@@ -1024,8 +1024,10 @@ curl -v \
 |reviews/created_at|string|投稿日時|
 |reviews/from_user/id|int|評価したユーザーID|
 |reviews/from_user/username|string|評価したユーザーネーム|
+|reviews/from_user/username|string|評価したユーザーのプロフィール画像URL|
 |reviews/to_user/id|int|評価されたユーザーID|
 |reviews/to_user/username|string|評価されたユーザーネーム|
+|reviews/from_user/username|string|評価されたユーザーのプロフィール画像URL|
 
 **リクエスト例**
 ```shell
