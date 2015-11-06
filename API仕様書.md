@@ -1022,6 +1022,8 @@ curl -v \
 |reviews/score|int|スコア|
 |reviews/comment|string|コメント|
 |reviews/created_at|string|投稿日時|
+|reviews/ticket/id|int|チケットID|
+|reviews/ticket/title|string|チケットのタイトル|
 |reviews/from_user/id|int|評価したユーザーID|
 |reviews/from_user/username|string|評価したユーザーネーム|
 |reviews/from_user/username|string|評価したユーザーのプロフィール画像URL|
